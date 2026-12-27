@@ -20,9 +20,46 @@ A microservices-based Employee Management System developed using Java and Spring
 
 ## Microservices Architecture
 
+## Architecture Diagram
+
+```mermaid
+flowchart TB
+    Client["React Frontend / Postman"]
+
+    Gateway["API Gateway :8080"]
+
+    Employee["Employee Service :8081"]
+    Department["Department Service :8082"]
+    Notification["Notification Service :8083"]
+
+    EmployeeDB[("PostgreSQL - employee_db")]
+    DepartmentDB[("PostgreSQL - department_db")]
+    NotificationDB[("PostgreSQL - notification_db")]
+
+    Redis[("Redis Cache")]
+    Kafka[("Apache Kafka")]
+
+    Client --> Gateway
+
+    Gateway --> Employee
+    Gateway --> Department
+
+    Employee <-->|"OpenFeign / RestTemplate"| Department
+
+    Employee --> EmployeeDB
+    Department --> DepartmentDB
+    Notification --> NotificationDB
+
+    Employee <--> Redis
+
+    Employee -->|"Publishes employee events"| Kafka
+    Kafka -->|"Consumes employee events"| Notification
+```
+
 The project consists of four independent Spring Boot services:
 
 ### 1. Employee Service
+
 - Performs employee CRUD operations.
 - Uses PostgreSQL for employee data storage.
 - Uses Redis for caching.
@@ -30,14 +67,17 @@ The project consists of four independent Spring Boot services:
 - Publishes employee events to Kafka.
 
 ### 2. Department Service
+
 - Performs department CRUD operations.
 - Uses PostgreSQL for department data storage.
 
 ### 3. Notification Service
+
 - Consumes employee events from Kafka.
 - Processes employee creation, update, and deletion events.
 
 ### 4. API Gateway
+
 - Acts as the single entry point for client requests.
 - Routes requests to the appropriate microservice.
 
@@ -55,13 +95,13 @@ The project consists of four independent Spring Boot services:
 
 ## Service Ports
 
-| Service | Port |
-|---|---:|
-| API Gateway | 8080 |
-| Employee Service | 8081 |
-| Department Service | 8082 |
+| Service              | Port |
+| -------------------- | ---: |
+| API Gateway          | 8080 |
+| Employee Service     | 8081 |
+| Department Service   | 8082 |
 | Notification Service | 8083 |
-| React Frontend | 5173 |
+| React Frontend       | 5173 |
 
 ## Database Configuration
 
