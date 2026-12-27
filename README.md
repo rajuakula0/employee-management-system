@@ -81,6 +81,35 @@ The project consists of four independent Spring Boot services:
 - Acts as the single entry point for client requests.
 - Routes requests to the appropriate microservice.
 
+## API Documentation
+
+All API requests are accessed through the API Gateway running on port `8080`.
+
+### Employee Service APIs
+
+Base URL: `http://localhost:8080/employees`
+
+| HTTP Method | Endpoint                          | Description                               |
+| ----------- | --------------------------------- | ----------------------------------------- |
+| POST        | `/employees`                      | Add a new employee                        |
+| GET         | `/employees`                      | Retrieve all employees                    |
+| GET         | `/employees/{id}`                 | Retrieve employee by ID                   |
+| PUT         | `/employees/{id}`                 | Update employee details                   |
+| DELETE      | `/employees/{id}`                 | Delete an employee                        |
+| GET         | `/employees/with-department/{id}` | Retrieve employee with department details |
+
+### Department Service APIs
+
+Base URL: `http://localhost:8080/departments`
+
+| HTTP Method | Endpoint            | Description               |
+| ----------- | ------------------- | ------------------------- |
+| POST        | `/departments`      | Add a new department      |
+| GET         | `/departments`      | Retrieve all departments  |
+| GET         | `/departments/{id}` | Retrieve department by ID |
+| PUT         | `/departments/{id}` | Update department details |
+| DELETE      | `/departments/{id}` | Delete a department       |
+
 ## Key Features
 
 - Employee and department management.
